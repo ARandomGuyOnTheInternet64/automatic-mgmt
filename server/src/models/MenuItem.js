@@ -1,9 +1,9 @@
 import mongoose from 'mongoose';
 
-const menuItemSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  description: String,
-  price: { type: Number, required: true },
+const menuSchema = new mongoose.Schema({
+  name: String,
+  price: Number,
+  category: String,
 });
 
-export default mongoose.model('MenuItem', menuItemSchema);
+export default mongoose.model('MenuItem', menuSchema);

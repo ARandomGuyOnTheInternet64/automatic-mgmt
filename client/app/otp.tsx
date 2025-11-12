@@ -1,9 +1,18 @@
-// client/app/otp.tsx
+
 import React, { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, Alert } from 'react-native';
 import { sendOTP, verifyOTP } from '../api/api';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useNavigation } from '@react-navigation/native';
+import { RootStackParamList } from './stack';
+
+type OTPScreenNavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  'OTP'
+>;
 
 const OTPScreen: React.FC = () => {
+  const navigation = useNavigation<OTPScreenNavigationProp>();
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
@@ -41,6 +50,7 @@ const OTPScreen: React.FC = () => {
       setOtp('');
       setEmail('');
       setOtpSent(false);
+      navigation.navigate('Tabs');
     } catch (err) {
       console.error(err);
       Alert.alert('Error', 'Failed to verify OTP');

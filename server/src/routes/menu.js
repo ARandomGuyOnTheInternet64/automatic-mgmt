@@ -1,18 +1,16 @@
 import express from 'express';
-import MenuItem from '../models/MenuItem.js';
+import MenuItem from '../models/MenuItem.js'; // make sure this path is correct
+
 const router = express.Router();
 
-// GET all menu items
 router.get('/', async (req, res) => {
-  const items = await MenuItem.find();
-  res.json(items);
-});
-
-// Optional: Add menu items (admin)
-router.post('/', async (req, res) => {
-  const newItem = new MenuItem(req.body);
-  await newItem.save();
-  res.json(newItem);
+  try {
+    const menu = await MenuItem.find();
+    res.json(menu);
+  } catch (err) {
+    console.error('Error fetching menu:', err);
+    res.status(500).json({ message: 'Failed to fetch menu items' });
+  }
 });
 
 export default router;
