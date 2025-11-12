@@ -4,9 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from './index';
 import OTPScreen from './otp';
 import MenuScreen from './menu';
-import TablesScreen from './(tabs)/tables';
-import BillingScreen from './(tabs)/billing';
-import AppsTab from './(tabs)/_layout';
+import TableBillingScreen from './tablebill'
 
 export type RootStackParamList = {
   Home: undefined;
@@ -15,6 +13,7 @@ export type RootStackParamList = {
   Tables: undefined;
   Billing: undefined;
   Tabs: undefined
+  TablesBill: undefined
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -37,18 +36,8 @@ const AppStack: React.FC = () => (
       options={{ title: 'Menu' }}
     />
     <Stack.Screen
-      name="Tables"
-      component={TablesScreen}
-      options={{ title: 'Tables' }}
-    />
-    <Stack.Screen
-      name="Billing"
-      component={BillingScreen}
-      options={{ title: 'Billing' }}
-    />
-    <Stack.Screen
-      name="Tabs"
-      component={AppsTab}
+      name="TablesBill"
+      component={TableBillingScreen}
       options={{ headerShown: false }}
     />
   </Stack.Navigator>

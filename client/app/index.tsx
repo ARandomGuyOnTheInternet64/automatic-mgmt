@@ -19,7 +19,7 @@ const HomeScreen: React.FC = () => {
 
       <TouchableOpacity
         style={styles.button}
-        onPress={() => navigation.navigate('Menu')}
+        onPress={() => navigation.navigate('TablesBill')}
       >
         <Text style={styles.buttonText}>Go to Menu</Text>
       </TouchableOpacity>

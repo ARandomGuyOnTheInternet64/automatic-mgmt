@@ -9,6 +9,7 @@ interface Menu {
   name: string;
   description: string;
   price: number;
+  number: number;
 }
 
 const MenuScreen: React.FC = () => {
