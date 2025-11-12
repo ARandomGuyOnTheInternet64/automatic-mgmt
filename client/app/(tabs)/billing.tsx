@@ -67,12 +67,18 @@ const handleCreateBill = async () => {
       return { menuItemId: menuItem._id, quantity: i.quantity };
     });
 
+    // Create the bill
     const res = await createBill({ tableId: selectedTable, items: itemsWithId });
     Alert.alert('Success', res.message || 'Bill created');
 
     // Clear selections
     setSelectedTable(null);
     setSelectedItems([]);
+
+    // Refresh tables so the updated status is reflected
+    const updatedTables = await fetchTables();
+    setTables(updatedTables); // assuming you have tables state in this component
+
   } catch (err: any) {
     console.error(err);
     Alert.alert('Error', err.message || 'Failed to create bill');
@@ -80,6 +86,7 @@ const handleCreateBill = async () => {
     setLoading(false);
   }
 };
+
 
 
   return (
